@@ -12,7 +12,7 @@ type LessonDetailNavigationProp = NativeStackNavigationProp<
 
 interface Props {
   navigation: LessonDetailNavigationProp;
-  route: any; // { params: { lessonId: string, lessonTitle: string } }
+  route: any;
 }
 
 export const LessonDetailScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -58,28 +58,33 @@ export const LessonDetailScreen: React.FC<Props> = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F7F7",
+    backgroundColor: "#F9FAFB",
   },
   header: {
-    padding: 24,
-    backgroundColor: "#FFF",
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 24,
+    backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
-    borderBottomColor: "#EAEAEA",
+    borderBottomColor: "#F3F4F6",
   },
   title: {
-    fontSize: 20,
-    fontWeight: "bold",
-    color: "#333",
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#111827",
+    letterSpacing: -0.3,
   },
   listContainer: {
-    paddingVertical: 8,
+    padding: 16,
   },
   emptyContainer: {
     padding: 32,
     alignItems: "center",
+    marginTop: 40,
   },
   emptyText: {
     fontSize: 16,
-    color: "#999",
+    color: "#6B7280",
+    fontWeight: "500",
   },
 });

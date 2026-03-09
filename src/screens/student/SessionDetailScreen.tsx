@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { useData } from "../../context/DataContext";
 
 interface Props {
-  route: any; // { params: { sessionId: string } }
+  route: any;
 }
 
 export const SessionDetailScreen: React.FC<Props> = ({ route }) => {
@@ -42,7 +42,7 @@ export const SessionDetailScreen: React.FC<Props> = ({ route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F7F7",
+    backgroundColor: "#F9FAFB",
   },
   content: {
     padding: 16,
@@ -54,56 +54,58 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: "#FF3B30",
+    color: "#EF4444",
   },
   card: {
-    backgroundColor: "#FFF",
-    borderRadius: 12,
-    padding: 20,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 16,
+    padding: 24,
+    shadowColor: "#1F2937",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
     elevation: 3,
+    borderWidth: 1,
+    borderColor: "#F3F4F6",
   },
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: 16,
+    marginBottom: 20,
   },
   topic: {
     flex: 1,
-    fontSize: 22,
-    fontWeight: "bold",
-    color: "#333",
-    marginRight: 8,
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#111827",
+    marginRight: 12,
   },
   dateBadge: {
-    backgroundColor: "#E5F1FF",
+    backgroundColor: "#EEF2FF",
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
   },
   dateText: {
-    color: "#007AFF",
+    color: "#4F46E5",
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: "700",
   },
   divider: {
     height: 1,
-    backgroundColor: "#EAEAEA",
-    marginVertical: 16,
+    backgroundColor: "#F3F4F6",
+    marginVertical: 20,
   },
   summaryTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: "#333",
-    marginBottom: 8,
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#374151",
+    marginBottom: 12,
   },
   summaryText: {
     fontSize: 16,
-    color: "#555",
-    lineHeight: 24,
+    color: "#4B5563",
+    lineHeight: 26,
   },
 });

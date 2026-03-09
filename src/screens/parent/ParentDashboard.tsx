@@ -30,9 +30,13 @@ export const ParentDashboard: React.FC<Props> = ({ navigation }) => {
     navigation.setOptions({
       headerRight: () => (
         <TouchableOpacity onPress={logout} style={styles.logoutButton}>
-          <Text style={styles.logoutText}>Logout</Text>
+          <Text style={styles.logoutText}>Log out</Text>
         </TouchableOpacity>
       ),
+      headerStyle: {
+        backgroundColor: "#FFFFFF",
+      },
+      headerShadowVisible: false,
     });
   }, [navigation, logout]);
 
@@ -66,6 +70,9 @@ export const ParentDashboard: React.FC<Props> = ({ navigation }) => {
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>No students added yet.</Text>
+            <Text style={styles.emptySubtext}>
+              Add a student to get started!
+            </Text>
           </View>
         }
       />
@@ -83,47 +90,61 @@ export const ParentDashboard: React.FC<Props> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F7F7",
+    backgroundColor: "#F9FAFB",
   },
   header: {
-    padding: 24,
-    backgroundColor: "#FFF",
+    paddingHorizontal: 24,
+    paddingTop: 16,
+    paddingBottom: 24,
+    backgroundColor: "#FFFFFF",
     borderBottomWidth: 1,
-    borderBottomColor: "#EAEAEA",
+    borderBottomColor: "#F3F4F6",
   },
   greeting: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#333",
+    fontSize: 28,
+    fontWeight: "800",
+    color: "#111827",
+    letterSpacing: -0.5,
   },
   subtitle: {
     fontSize: 16,
-    color: "#666",
-    marginTop: 4,
+    color: "#6B7280",
+    marginTop: 6,
+    fontWeight: "500",
   },
   listContainer: {
-    paddingVertical: 8,
+    padding: 16,
   },
   emptyContainer: {
     padding: 32,
     alignItems: "center",
+    marginTop: 40,
   },
   emptyText: {
-    fontSize: 16,
-    color: "#999",
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#4B5563",
+    marginBottom: 8,
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: "#9CA3AF",
   },
   footer: {
-    padding: 16,
-    backgroundColor: "#FFF",
+    padding: 24,
+    backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: "#EAEAEA",
+    borderTopColor: "#F3F4F6",
+    paddingBottom: 40,
   },
   logoutButton: {
     marginRight: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
   },
   logoutText: {
-    color: "#FF3B30",
-    fontSize: 16,
-    fontWeight: "500",
+    color: "#EF4444",
+    fontSize: 15,
+    fontWeight: "600",
   },
 });

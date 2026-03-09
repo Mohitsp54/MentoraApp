@@ -1,5 +1,11 @@
 import React, { ReactNode } from "react";
-import { View, StyleSheet, ViewStyle, TouchableOpacity } from "react-native";
+import {
+  View,
+  StyleSheet,
+  ViewStyle,
+  TouchableOpacity,
+  Platform,
+} from "react-native";
 
 interface CardProps {
   children: ReactNode;
@@ -14,7 +20,7 @@ export const Card: React.FC<CardProps> = ({ children, style, onPress }) => {
     return (
       <TouchableOpacity
         onPress={onPress}
-        activeOpacity={0.7}
+        activeOpacity={0.85}
         style={styles.touchable}
       >
         {content}
@@ -28,17 +34,23 @@ export const Card: React.FC<CardProps> = ({ children, style, onPress }) => {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 12,
-    padding: 16,
-    marginVertical: 8,
+    borderRadius: 16,
+    padding: 20,
+    marginVertical: 10,
     marginHorizontal: 4,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    ...Platform.select({
+      ios: {
+        shadowColor: "#1F2937",
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
     borderWidth: 1,
-    borderColor: "#F0F0F0",
+    borderColor: "rgba(0,0,0,0.03)",
   },
   touchable: {
     width: "100%",

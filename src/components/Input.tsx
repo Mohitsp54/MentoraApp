@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   TextInput,
@@ -20,12 +20,27 @@ export const Input: React.FC<InputProps> = ({
   containerStyle,
   ...props
 }) => {
+  const [isFocused, setIsFocused] = useState(false);
+
   return (
     <View style={[styles.container, containerStyle]}>
       {label && <Text style={styles.label}>{label}</Text>}
       <TextInput
-        style={[styles.input, error ? styles.inputError : null, props.style]}
-        placeholderTextColor="#999"
+        style={[
+          styles.input,
+          isFocused && styles.inputFocused,
+          error ? styles.inputError : null,
+          props.style,
+        ]}
+        placeholderTextColor="#9CA3AF"
+        onFocus={(e) => {
+          setIsFocused(true);
+          props.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setIsFocused(false);
+          props.onBlur?.(e);
+        }}
         {...props}
       />
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
@@ -35,31 +50,39 @@ export const Input: React.FC<InputProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginVertical: 8,
+    marginVertical: 10,
     width: "100%",
   },
   label: {
     fontSize: 14,
-    fontWeight: "500",
-    color: "#333",
-    marginBottom: 6,
+    fontWeight: "600",
+    color: "#4B5563",
+    marginBottom: 8,
+    marginLeft: 4,
   },
   input: {
-    height: 50,
-    borderWidth: 1,
-    borderColor: "#CCC",
-    borderRadius: 8,
+    height: 52,
+    borderWidth: 1.5,
+    borderColor: "#E5E7EB",
+    borderRadius: 12,
     paddingHorizontal: 16,
     fontSize: 16,
-    backgroundColor: "#FAFAFA",
-    color: "#000",
+    backgroundColor: "#F9FAFB",
+    color: "#1F2937",
+  },
+  inputFocused: {
+    borderColor: "#6366F1",
+    backgroundColor: "#FFFFFF",
   },
   inputError: {
-    borderColor: "#FF3B30",
+    borderColor: "#EF4444",
+    backgroundColor: "#FEF2F2",
   },
   errorText: {
-    color: "#FF3B30",
+    color: "#EF4444",
     fontSize: 12,
-    marginTop: 4,
+    marginTop: 6,
+    marginLeft: 4,
+    fontWeight: "500",
   },
 });

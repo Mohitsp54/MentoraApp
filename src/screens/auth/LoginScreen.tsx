@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
+  Image,
 } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../../components/Button";
@@ -30,50 +31,65 @@ export const LoginScreen = () => {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <View style={styles.content}>
-          <Text style={styles.title}>Welcome to Mentora</Text>
-          <Text style={styles.subtitle}>Sign in to continue</Text>
-
-          <Input
-            label="Email or Phone"
-            placeholder="Enter your email"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-
-          <Input
-            label="Password"
-            placeholder="Enter your password"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-          />
-
-          {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
-          <View style={styles.forgotPasswordContainer}>
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+          <View style={styles.header}>
+            <Text style={styles.title}>Welcome Back</Text>
+            <Text style={styles.subtitle}>Sign in to your Mentora account</Text>
           </View>
 
-          <Button
-            title="Login"
-            onPress={handleLogin}
-            loading={isLoading}
-            style={styles.loginButton}
-          />
+          <View style={styles.formContainer}>
+            <Input
+              label="Email"
+              placeholder="Enter your email"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              error={error ? " " : undefined}
+            />
+
+            <Input
+              label="Password"
+              placeholder="Enter your password"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+              error={error ? " " : undefined}
+            />
+
+            {error ? <Text style={styles.mainErrorText}>{error}</Text> : null}
+
+            <View style={styles.forgotPasswordContainer}>
+              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+            </View>
+
+            <Button
+              title="Sign In"
+              onPress={handleLogin}
+              loading={isLoading}
+              style={styles.loginButton}
+            />
+          </View>
 
           <View style={styles.mockInfo}>
-            <Text style={styles.mockTitle}>Mock Logins:</Text>
-            <Text style={styles.mockText}>
-              parent@test.com Password: parent
-            </Text>
-            <Text style={styles.mockText}>
-              student@test.com Password: student
-            </Text>
-            <Text style={styles.mockText}>
-              mentor@test.com Password: mentor
-            </Text>
+            <Text style={styles.mockTitle}>Demo Accounts</Text>
+            <View style={styles.mockRow}>
+              <Text style={styles.mockRole}>Parent:</Text>
+              <Text style={styles.mockCreds}>
+                parent@test.com password: parent
+              </Text>
+            </View>
+            <View style={styles.mockRow}>
+              <Text style={styles.mockRole}>Student:</Text>
+              <Text style={styles.mockCreds}>
+                student@test.com password: student
+              </Text>
+            </View>
+            <View style={styles.mockRow}>
+              <Text style={styles.mockRole}>Mentor:</Text>
+              <Text style={styles.mockCreds}>
+                mentor@test.com password: mentor
+              </Text>
+            </View>
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -91,55 +107,78 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: 24,
+    paddingHorizontal: 28,
     justifyContent: "center",
   },
+  header: {
+    marginBottom: 40,
+  },
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#333",
+    fontSize: 32,
+    fontWeight: "800",
+    color: "#111827",
     marginBottom: 8,
-    textAlign: "center",
+    letterSpacing: -0.5,
   },
   subtitle: {
     fontSize: 16,
-    color: "#666",
-    marginBottom: 32,
-    textAlign: "center",
+    color: "#6B7280",
+    fontWeight: "500",
+  },
+  formContainer: {
+    marginBottom: 20,
   },
   forgotPasswordContainer: {
     alignItems: "flex-end",
-    marginBottom: 24,
-    marginTop: 8,
+    marginBottom: 32,
+    marginTop: -4,
   },
   forgotPasswordText: {
-    color: "#007AFF",
+    color: "#6366F1",
     fontSize: 14,
-    fontWeight: "500",
+    fontWeight: "600",
   },
   loginButton: {
     marginTop: 8,
   },
-  errorText: {
-    color: "#FF3B30",
+  mainErrorText: {
+    color: "#EF4444",
     fontSize: 14,
-    marginTop: 8,
+    marginTop: 4,
+    marginBottom: 12,
     textAlign: "center",
+    fontWeight: "500",
   },
   mockInfo: {
-    marginTop: 40,
-    padding: 16,
-    backgroundColor: "#F0F8FF",
-    borderRadius: 8,
-    alignItems: "center",
+    marginTop: "auto",
+    marginBottom: 40,
+    padding: 20,
+    backgroundColor: "#F9FAFB",
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: "#F3F4F6",
   },
   mockTitle: {
-    fontWeight: "bold",
-    marginBottom: 4,
-    color: "#333",
+    fontWeight: "700",
+    marginBottom: 12,
+    color: "#4B5563",
+    fontSize: 14,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
   },
-  mockText: {
-    color: "#555",
-    fontSize: 12,
+  mockRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 8,
+  },
+  mockRole: {
+    color: "#6B7280",
+    fontWeight: "600",
+    fontSize: 13,
+  },
+  mockCreds: {
+    color: "#111827",
+    fontWeight: "500",
+    fontSize: 13,
   },
 });
