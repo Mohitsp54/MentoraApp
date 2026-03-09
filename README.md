@@ -1,6 +1,6 @@
 # Mentora React Native App
 
-This project is a simplified mobile version of the Mentora platform, demonstrating core product flows for Parents, Students, and Mentors. It was built using React Native and Expo as part of an assignment.
+This project is a simplified mobile version of the Mentora platform, demonstrating core product flows for Parents, Students, and Mentors. It is built using React Native and Expo.
 
 ## Tech Stack
 
@@ -44,7 +44,7 @@ The project is organized to maintain a clean architecture, separation of concern
 
 ## Testing User Flows (Mock Credentials)
 
-To explore the different dashboards, use the following mock email addresses andpasswords:
+To explore the different dashboards, use the following mock email addresses and passwords:
 
 - **Parent Flow:** `parent@test.com` Password: parent
   - Features: View assigned students, add a new student.
